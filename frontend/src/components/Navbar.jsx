@@ -105,6 +105,10 @@ function Navbar({ isLoggedIn }) {
   };
 
   useEffect(() => {
+    setMobileOpen(false);
+  }, [location.pathname]);
+
+  useEffect(() => {
     const syncFromStorageAndDb = () => {
       const stored = JSON.parse(localStorage.getItem("workly_user") || "null");
       setUser(stored);
@@ -195,7 +199,7 @@ function Navbar({ isLoggedIn }) {
 
   return (
     <header className="absolute left-0 top-0 z-30 w-full bg-transparent">
-      <div className="mx-auto flex h-[96px] max-w-[1440px] items-center justify-between px-6 sm:px-10 lg:px-[7%]">
+      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-4 sm:h-[88px] sm:px-8 md:px-10 lg:h-[96px] lg:px-[7%]">
         {/* LOGO WORKLY */}
         <Link
           to={authenticated ? "/home" : "/"}
@@ -209,17 +213,17 @@ function Navbar({ isLoggedIn }) {
                 setLogoAttempt((prev) => prev + 1);
               }
             }}
-            className="h-9 w-auto object-contain"
+            className="h-7 w-auto object-contain sm:h-8 lg:h-9"
           />
         </Link>
 
-        {/* DESKTOP NAVIGATION */}
-        <nav className="hidden items-center gap-10 md:flex lg:gap-12">
+        {/* TABLET & DESKTOP NAVIGATION */}
+        <nav className="hidden items-center gap-6 md:flex lg:gap-12">
           {navLinks.map((item) => (
             <Link
               key={item.label}
               to={item.to}
-              className={`text-sm transition ${
+              className={`whitespace-nowrap text-xs transition lg:text-sm ${
                 isActiveLink(item.to)
                   ? "font-semibold text-white"
                   : "font-normal text-white/80 hover:text-white"
@@ -230,21 +234,21 @@ function Navbar({ isLoggedIn }) {
           ))}
         </nav>
 
-        {/* RIGHT ACTIONS */}
-        <div className="hidden items-center gap-3.5 md:flex">
+        {/* TABLET & DESKTOP RIGHT ACTIONS */}
+        <div className="hidden items-center gap-2.5 md:flex lg:gap-3.5">
           {authenticated ? (
             <>
               {/* MESSAGE ICON */}
               <Link
                 to="/messages"
                 aria-label="Messages"
-                className={`relative flex size-9 items-center justify-center rounded-full transition ${
+                className={`relative flex size-8 items-center justify-center rounded-full transition lg:size-9 ${
                   location.pathname.startsWith("/messages")
                     ? "bg-[#2865F5] text-white"
                     : "text-white hover:bg-white/10"
                 }`}
               >
-                <MessageSquare size={19} />
+                <MessageSquare size={18} className="lg:h-[19px] lg:w-[19px]" />
                 {unreadMessages > 0 && (
                   <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E34D59] px-1 text-[10px] font-bold text-white">
                     {unreadMessages}
@@ -256,20 +260,24 @@ function Navbar({ isLoggedIn }) {
               <Link
                 to="/notifications"
                 aria-label="Notifications"
-                className={`relative flex size-9 items-center justify-center rounded-full transition ${
+                className={`relative flex size-8 items-center justify-center rounded-full transition lg:size-9 ${
                   location.pathname.startsWith("/notifications")
                     ? "bg-[#2865F5] text-white"
                     : "text-white hover:bg-white/10"
                 }`}
               >
-                <Bell size={19} fill="currentColor" />
+                <Bell
+                  size={18}
+                  fill="currentColor"
+                  className="lg:h-[19px] lg:w-[19px]"
+                />
               </Link>
 
               {/* PROFILE AVATAR */}
               <Link
                 to="/profile"
                 aria-label="Profile"
-                className="flex size-9 items-center justify-center overflow-hidden rounded-full border-2 border-white/80 bg-[#3B5BDB] text-xs font-bold text-white transition hover:ring-2 hover:ring-[#8992FF]"
+                className="flex size-8 items-center justify-center overflow-hidden rounded-full border-2 border-white/80 bg-[#3B5BDB] text-xs font-bold text-white transition hover:ring-2 hover:ring-[#8992FF] lg:size-9"
               >
                 {activePhotoUrl ? (
                   <img
@@ -284,16 +292,16 @@ function Navbar({ isLoggedIn }) {
               </Link>
             </>
           ) : (
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2.5 lg:gap-3">
               <Link
                 to="/login"
-                className="rounded-lg border border-white/25 px-5 py-2 text-xs font-semibold text-white transition hover:border-white"
+                className="rounded-lg border border-white/25 px-4 py-1.5 text-xs font-semibold text-white transition hover:border-white lg:px-5 lg:py-2"
               >
                 Login
               </Link>
               <Link
                 to="/register"
-                className="rounded-lg bg-[#2865F5] px-5 py-2 text-xs font-semibold text-white transition hover:bg-blue-500"
+                className="rounded-lg bg-[#2865F5] px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-blue-500 lg:px-5 lg:py-2"
               >
                 Sign Up
               </Link>
@@ -301,30 +309,70 @@ function Navbar({ isLoggedIn }) {
           )}
         </div>
 
-        {/* MOBILE MENU BUTTON */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle Menu"
-          className="rounded-lg p-2 text-white hover:bg-white/10 md:hidden"
-        >
-          {mobileOpen ? <X size={24} /> : <Menu size={24} />}
-        </button>
+        {/* MOBILE RIGHT QUICK ACTIONS & HAMBURGER (< 768px) */}
+        <div className="flex items-center gap-2 md:hidden">
+          {authenticated && (
+            <>
+              <Link
+                to="/messages"
+                aria-label="Messages"
+                className={`relative flex size-8 items-center justify-center rounded-full transition ${
+                  location.pathname.startsWith("/messages")
+                    ? "bg-[#2865F5] text-white"
+                    : "text-white hover:bg-white/10"
+                }`}
+              >
+                <MessageSquare size={18} />
+                {unreadMessages > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#E34D59] px-1 text-[10px] font-bold text-white">
+                    {unreadMessages}
+                  </span>
+                )}
+              </Link>
+
+              <Link
+                to="/profile"
+                aria-label="Profile"
+                className="flex size-8 items-center justify-center overflow-hidden rounded-full border border-white/80 bg-[#3B5BDB] text-xs font-bold text-white"
+              >
+                {activePhotoUrl ? (
+                  <img
+                    src={activePhotoUrl}
+                    alt={displayName || "Profile"}
+                    onError={() => setPhotoAttempt((prev) => prev + 1)}
+                    className="size-full object-cover"
+                  />
+                ) : (
+                  initialLetter
+                )}
+              </Link>
+            </>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Toggle Menu"
+            className="relative cursor-pointer rounded-lg p-2 text-white transition hover:bg-white/10"
+          >
+            {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       {/* MOBILE DROPDOWN */}
       {mobileOpen && (
-        <div className="mx-6 rounded-2xl border border-white/15 bg-[#0A0B2E]/95 px-6 py-5 backdrop-blur-md md:hidden">
-          <div className="flex flex-col gap-4">
+        <div className="mx-4 rounded-2xl border border-white/15 bg-[#0A0B2E]/95 px-5 py-4 shadow-2xl backdrop-blur-md sm:mx-8 sm:px-6 sm:py-5 md:hidden">
+          <div className="flex flex-col gap-3.5">
             {navLinks.map((item) => (
               <Link
                 key={item.label}
                 to={item.to}
                 onClick={() => setMobileOpen(false)}
-                className={`text-sm ${
+                className={`rounded-lg px-2 py-1 text-sm transition ${
                   isActiveLink(item.to)
-                    ? "font-semibold text-white"
-                    : "text-white/75"
+                    ? "bg-white/10 font-semibold text-white"
+                    : "text-white/75 hover:text-white"
                 }`}
               >
                 {item.label}
@@ -332,14 +380,16 @@ function Navbar({ isLoggedIn }) {
             ))}
 
             {authenticated ? (
-              <>
+              <div className="mt-1 flex flex-col gap-3 border-t border-white/10 pt-3">
                 <Link
                   to="/messages"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 text-sm text-white/85"
+                  className="flex items-center justify-between rounded-lg px-2 py-1 text-sm text-white/85 hover:bg-white/5"
                 >
-                  <MessageSquare size={16} />
-                  Messages
+                  <span className="flex items-center gap-2.5">
+                    <MessageSquare size={16} />
+                    Messages
+                  </span>
                   {unreadMessages > 0 && (
                     <span className="rounded-full bg-[#E34D59] px-2 py-0.5 text-[10px] font-bold text-white">
                       {unreadMessages}
@@ -350,7 +400,7 @@ function Navbar({ isLoggedIn }) {
                 <Link
                   to="/notifications"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center gap-2 text-sm text-white/85"
+                  className="flex items-center gap-2.5 rounded-lg px-2 py-1 text-sm text-white/85 hover:bg-white/5"
                 >
                   <Bell size={16} />
                   Notifications
@@ -359,24 +409,24 @@ function Navbar({ isLoggedIn }) {
                 <Link
                   to="/profile"
                   onClick={() => setMobileOpen(false)}
-                  className="text-sm font-semibold text-[#8992FF]"
+                  className="flex items-center gap-2.5 rounded-lg px-2 py-1 text-sm font-semibold text-[#8992FF] hover:bg-white/5"
                 >
-                  My Profile
+                  My Profile {displayName ? `(${displayName})` : ""}
                 </Link>
-              </>
+              </div>
             ) : (
-              <div className="mt-2 flex gap-3">
+              <div className="mt-2 flex gap-2.5 border-t border-white/10 pt-3">
                 <Link
                   to="/login"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 rounded-lg border border-white/25 py-2 text-center text-xs font-semibold text-white"
+                  className="flex-1 rounded-xl border border-white/25 py-2.5 text-center text-xs font-semibold text-white transition hover:border-white"
                 >
                   Login
                 </Link>
                 <Link
                   to="/register"
                   onClick={() => setMobileOpen(false)}
-                  className="flex-1 rounded-lg bg-[#2865F5] py-2 text-center text-xs font-semibold text-white"
+                  className="flex-1 rounded-xl bg-[#2865F5] py-2.5 text-center text-xs font-semibold text-white transition hover:bg-blue-500"
                 >
                   Sign Up
                 </Link>

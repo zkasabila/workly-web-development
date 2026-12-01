@@ -24,19 +24,17 @@ const profileActions = [
 
 function CompleteYourProfile() {
   return (
-    <section className="relative overflow-hidden bg-[#010133] px-6 py-16 text-white md:px-[7.2%] md:py-[100px]">
-
+    <section className="relative overflow-hidden bg-[#010133] px-4 py-12 text-white sm:px-8 sm:py-16 md:px-12 lg:px-[7.2%] lg:py-[100px]">
       {/* CONTENT */}
       <div className="relative z-10 mx-auto max-w-[1500px]">
-
         {/* SECTION HEADER */}
-        <div className="mb-16 flex items-start justify-between gap-6">
+        <div className="mb-10 flex flex-col items-start justify-between gap-5 sm:mb-12 sm:gap-6 lg:mb-16 lg:flex-row lg:items-start">
           <div className="max-w-[850px]">
-            <h2 className="text-2xl font-bold md:text-[36px]">
+            <h2 className="text-xl font-bold sm:text-2xl md:text-3xl lg:text-[36px]">
               Complete Your Profile
             </h2>
 
-            <p className="mt-4 text-base leading-relaxed text-white md:text-[25px]">
+            <p className="mt-3 text-sm leading-relaxed text-white sm:mt-4 sm:text-base md:text-xl lg:text-[25px]">
               Add more details about your skills, experience, and interest to
               get better job matches and more relevant opportunities.
             </p>
@@ -44,15 +42,14 @@ function CompleteYourProfile() {
 
           <Link
             to="/profile"
-            className="flex h-[46px] w-[198px] shrink-0 items-center justify-center rounded-xl border border-white text-sm text-white transition duration-300 hover:bg-white hover:text-[#010133]"
+            className="flex h-[42px] w-full shrink-0 items-center justify-center rounded-xl border border-white px-6 text-xs font-medium text-white transition duration-300 hover:bg-white hover:text-[#010133] sm:h-[44px] sm:w-auto sm:min-w-[175px] sm:text-sm lg:h-[46px] lg:w-[198px]"
           >
             View Profile
           </Link>
         </div>
 
         {/* PROFILE ACTION CARDS */}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {profileActions.map((item) => {
             const Icon = item.icon;
 
@@ -60,37 +57,34 @@ function CompleteYourProfile() {
               <Link
                 key={item.title}
                 to={item.link}
-                className="group flex min-h-[100px] items-center gap-5 rounded-[20px] border border-white/40 bg-white/15 px-6 py-5 shadow-[0_0_22px_rgba(145,151,255,0.35)] backdrop-blur-md transition duration-300 hover:border-white hover:bg-white/25 hover:shadow-[0_0_30px_rgba(145,151,255,0.55)]"
+                className="group flex min-h-[84px] items-center gap-3.5 rounded-[16px] border border-white/40 bg-white/15 px-4 py-4 shadow-[0_0_22px_rgba(145,151,255,0.35)] backdrop-blur-md transition duration-300 hover:border-white hover:bg-white/25 hover:shadow-[0_0_30px_rgba(145,151,255,0.55)] sm:min-h-[96px] sm:gap-4 sm:rounded-[20px] sm:px-5 sm:py-5 lg:min-h-[100px] lg:gap-5 lg:px-6"
               >
                 {/* ICON */}
                 <Icon
-                  size={38}
                   strokeWidth={2.5}
-                  className="shrink-0 text-white"
+                  className="h-7 w-7 shrink-0 text-white sm:h-8 sm:w-8 lg:h-[38px] lg:w-[38px]"
                   fill={item.title === "Add Your Skills" ? "white" : "none"}
                 />
 
                 {/* TEXT */}
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-semibold md:text-[19px]">
+                  <h3 className="text-sm font-semibold sm:text-base lg:text-[19px]">
                     {item.title}
                   </h3>
 
-                  <p className="mt-1 text-xs leading-relaxed text-white md:text-[13px]">
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-white sm:mt-1 sm:text-xs lg:text-[13px]">
                     {item.description}
                   </p>
                 </div>
 
                 {/* ARROW */}
                 <ChevronRight
-                  size={24}
                   strokeWidth={2}
-                  className="shrink-0 text-white transition-transform duration-300 group-hover:translate-x-1"
+                  className="h-5 w-5 shrink-0 text-white transition-transform duration-300 group-hover:translate-x-1 sm:h-6 sm:w-6"
                 />
               </Link>
             );
           })}
-
         </div>
       </div>
     </section>

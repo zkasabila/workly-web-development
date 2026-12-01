@@ -1,8 +1,8 @@
 <?php
 require_once "../config/database.php";
 
-$id_job  =$_GET["id_job"] ?? null;
-$id_user =$_GET["id_user"] ?? null;
+$id_job  = $_GET["id_job"] ?? null;
+$id_user = $_GET["id_user"] ?? null;
 
 if (!$id_job) {
     http_response_code(400);
@@ -35,21 +35,25 @@ try {
             c.ID_USER AS CREATOR_ID,
             c.COMPANY_NAME,
             c.LOGO,
-            c.COMPANY_DESC
+            c.COMPANY_DESC,
+            n.NIB_NUMBER,
+            n.NIB_STATUS
         FROM JOB j
         JOIN COMPANY c ON j.ID_COMPANY = c.ID_COMPANY
+        LEFT JOIN NIB n ON c.ID_COMPANY = n.ID_COMPANY
         WHERE j.ID_JOB = :id_job
     ";
 
     $params = [":id_job" => $id_job];
-    if (!empty($id_user)) {$sql .= " AND c.ID_USER = :id_user";
+    if (!empty($id_user)) {
+        $sql .= " AND c.ID_USER = :id_user";
         $params[":id_user"] = $id_user;
     }
     $sql .= " LIMIT 1";
 
     $stmt = $conn->prepare($sql);
     $stmt->execute($params);
-    $row =$stmt->fetch();
+    $row = $stmt->fetch();
 
     if (!$row) {
         http_response_code(404);
@@ -61,7 +65,7 @@ try {
     }
 
     // 2. Ambil daftar skill lowongan
-    $stmtSkills =$conn->prepare("
+    $stmtSkills = $conn->prepare("
         SELECT s.SKILL_NAME
         FROM JOB_SKILL js
         JOIN SKILL s ON js.ID_SKILL = s.ID_SKILL
@@ -71,7 +75,7 @@ try {
     $skills = array_column($stmtSkills->fetchAll(), "SKILL_NAME");
 
     // 3. Ambil daftar pelamar dari tabel APPLICATION
-    $stmtApp =$conn->prepare("
+    $stmtApp = $conn->prepare("
         SELECT 
             a.ID_APPLICATION,
             a.ID_USER,
@@ -88,7 +92,7 @@ try {
         ORDER BY a.APPLIED_AT DESC, a.ID_APPLICATION DESC
     ");
     $stmtApp->execute([":id_job" => $id_job]);
-    $appRows =$stmtApp->fetchAll();
+    $appRows = $stmtApp->fetchAll();
 
     $pendingCount  = 0;
     $acceptedCount = 0;
@@ -134,25 +138,28 @@ try {
     }
 
     // Format gaji
-    $currency =$row["CURRENCY"] ?: "RP";
-    $min      =$row["SALARY_MIN"];
-    $max      =$row["SALARY_MAX"];
-    $period   =$row["SALARY_PERIOD"] ?: "/Month";
+    $currency = $row["CURRENCY"] ?: "RP";
+    $min      = $row["SALARY_MIN"];
+    $max      = $row["SALARY_MAX"];
+    $period   = $row["SALARY_PERIOD"] ?: "/Month";
 
-    if ($min && $max &&$min != $max) {$salaryText = $currency . " " . number_format($min, 0, ",", ".") . " - " . number_format($max, 0, ",", ".") . " " . $period;
+    if ($min && $max && $min != $max) {
+        $salaryText = $currency . " " . number_format($min, 0, ",", ".") . " - " . number_format($max, 0, ",", ".") . " " . $period;
     } elseif ($min) {
-        $salaryText =$currency . " " . number_format($min, 0, ",", ".") . " " . $period;
+        $salaryText = $currency . " " . number_format($min, 0, ",", ".") . " " . $period;
     } else {
         $salaryText = "Negotiable";
     }
 
     // Pisahkan responsibilities per baris
     $respRaw = trim($row["RESPONSIBILITIES"] ?? "");
-    $responsibilities =$respRaw !== ""
+    $responsibilities = $respRaw !== ""
         ? array_values(array_filter(array_map(function ($line) {
             return preg_replace('/^[-•*]\s*/', '', trim($line));
         }, preg_split('/\r?\n/', $respRaw))))
         : [];
+
+    $isNibVerified = strtolower(trim($row["NIB_STATUS"] ?? "")) === "verified";
 
     echo json_encode([
         "status" => true,
@@ -160,6 +167,7 @@ try {
             "id"               => (int)$row["ID_JOB"],
             "title"            => $row["JOB_TITLE"],
             "company"          => $row["COMPANY_NAME"],
+            "nibVerified"      => $isNibVerified,
             "logo"             => $row["LOGO"] ?: null,
             "status"           => $uiStatus,
             "location"         => !empty($row["LOCATION"]) ? $row["LOCATION"] : ($row["WORK_MODE"] ?: "Remote"),

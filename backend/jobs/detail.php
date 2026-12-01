@@ -35,10 +35,13 @@ try {
             c.COMPANY_NAME,
             c.LOGO,
             c.COMPANY_DESC,
+            n.NIB_NUMBER,
+            n.NIB_STATUS,
             u.USERNAME AS POSTED_BY
         FROM JOB j
         JOIN COMPANY c ON j.ID_COMPANY = c.ID_COMPANY
         JOIN USERS u ON c.ID_USER = u.ID_USER
+        LEFT JOIN NIB n ON c.ID_COMPANY = n.ID_COMPANY
         WHERE j.ID_JOB = :id_job
         LIMIT 1
     ");
@@ -109,12 +112,15 @@ try {
         }, preg_split('/\r?\n/', $respRaw))))
         : [];
 
+    $isNibVerified = strtolower(trim($row["NIB_STATUS"] ?? "")) === "verified";
+
     echo json_encode([
         "status" => true,
         "job" => [
             "id"               => (int)$row["ID_JOB"],
             "title"            => $row["JOB_TITLE"],
             "company"          => $row["COMPANY_NAME"],
+            "nibVerified"      => $isNibVerified,
             "logo"             => $row["LOGO"] ?: null,
             "postedBy"         => $row["POSTED_BY"],
             "isOwner"          => !empty($id_user) && ((int)$row["CREATOR_ID"] === (int)$id_user),

@@ -44,9 +44,10 @@ function ActivityCard({ activity, onViewDetails, onMessage }) {
   const actionBadge = categoryBadges[activity.category];
 
   return (
-    <article className="group flex min-h-[114px] flex-col justify-between gap-4 rounded-2xl border border-[#55568B]/70 bg-gradient-to-r from-[#171943]/95 to-[#111333]/95 px-6 py-5 shadow-[inset_0_1px_8px_rgba(255,255,255,0.035)] transition duration-300 hover:border-[#626CFF] hover:bg-[#1B2056] sm:flex-row sm:items-center sm:px-8">
-      <div className="flex min-w-0 items-center gap-6">
-        <div className="flex h-[64px] w-[64px] shrink-0 items-center justify-center overflow-hidden rounded-xl text-[43px]">
+    <article className="group flex flex-col justify-between gap-4 rounded-2xl border border-[#55568B]/70 bg-gradient-to-r from-[#171943]/95 to-[#111333]/95 p-4 shadow-[inset_0_1px_8px_rgba(255,255,255,0.035)] transition duration-300 hover:border-[#626CFF] hover:bg-[#1B2056] sm:p-6 md:min-h-[114px] md:flex-row md:items-center md:px-7 lg:px-8">
+      {/* Left Section: Logo & Job Info */}
+      <div className="flex min-w-0 flex-1 items-start gap-3.5 sm:items-center sm:gap-5 lg:gap-6">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl text-3xl sm:h-14 sm:w-14 sm:text-4xl lg:h-[64px] lg:w-[64px] lg:text-[43px]">
           {activity.logo ? (
             <img
               src={`${API_URL}/uploads/logos/${activity.logo}`}
@@ -58,16 +59,16 @@ function ActivityCard({ activity, onViewDetails, onMessage }) {
           )}
         </div>
 
-        <div className="min-w-0">
-          <div className="mb-2 flex flex-wrap items-center gap-2.5">
-            <h2 className="text-lg font-semibold text-white sm:text-xl">
+        <div className="min-w-0 flex-1">
+          <div className="mb-1.5 flex flex-wrap items-center gap-2 sm:mb-2 sm:gap-2.5">
+            <h2 className="break-words text-base font-semibold text-white sm:text-lg lg:text-xl">
               {activity.title}
             </h2>
 
             {/* Badge Keterangan Aksi (Application / Saved Job / Job Posted) */}
             {actionBadge && (
               <span
-                className={`rounded-full px-3.5 py-1 text-[11px] font-semibold ${actionBadge.style}`}
+                className={`whitespace-nowrap rounded-full px-3 py-0.5 text-[10px] font-semibold sm:px-3.5 sm:py-1 sm:text-[11px] ${actionBadge.style}`}
               >
                 {actionBadge.label}
               </span>
@@ -76,7 +77,7 @@ function ActivityCard({ activity, onViewDetails, onMessage }) {
             {/* Badge Status (Pending, Accepted, Rejected, Active, Closed, dll.) */}
             {activity.category !== "Saved Jobs" && (
               <span
-                className={`rounded-full px-4 py-1 text-[11px] font-medium ${
+                className={`whitespace-nowrap rounded-full px-3 py-0.5 text-[10px] font-medium sm:px-4 sm:py-1 sm:text-[11px] ${
                   statusStyles[activity.status] || "bg-[#4145FF] text-white"
                 }`}
               >
@@ -85,22 +86,23 @@ function ActivityCard({ activity, onViewDetails, onMessage }) {
             )}
           </div>
 
-          <p className="mb-2 text-sm text-white/90">
+          <p className="mb-1 text-xs text-white/90 sm:mb-2 sm:text-sm">
             {activity.company}
           </p>
 
-          <p className="text-xs text-white/80 sm:text-[13px]">
+          <p className="text-[11px] text-white/80 sm:text-xs lg:text-[13px]">
             {activity.type} · {activity.salary}
           </p>
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center gap-4 self-end sm:self-center">
+      {/* Right Section: Action Buttons */}
+      <div className="flex w-full shrink-0 items-center justify-end gap-3 border-t border-white/10 pt-3 sm:gap-4 md:w-auto md:border-t-0 md:pt-0">
         {activity.category === "Application" && (
           <button
             type="button"
             onClick={onMessage}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#4E59FF] bg-[#1B2066] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#28308F]"
+            className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-[#4E59FF] bg-[#1B2066] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-[#28308F] sm:px-4"
           >
             <MessageSquare size={14} />
             Message
@@ -108,6 +110,7 @@ function ActivityCard({ activity, onViewDetails, onMessage }) {
         )}
 
         <button
+          type="button"
           onClick={onViewDetails}
           className="flex shrink-0 cursor-pointer items-center gap-1 text-xs text-white underline underline-offset-4 transition hover:text-[#8D9AFF] sm:text-sm"
         >
@@ -179,7 +182,7 @@ function Activity() {
   }, [activities, activeFilter]);
 
   return (
-    <main className="relative isolate flex min-h-screen flex-col overflow-hidden bg-[#010133] text-white">
+    <main className="relative isolate flex min-h-screen flex-col overflow-x-hidden bg-[#010133] text-white">
       {/* Background Glow */}
       <div
         className="pointer-events-none absolute inset-0 z-[-1] bg-no-repeat"
@@ -194,25 +197,25 @@ function Activity() {
       />
 
       {/* Navbar */}
-      <div className="relative h-[105px] shrink-0">
+      <div className="relative h-[85px] shrink-0 sm:h-[95px] lg:h-[105px]">
         <Navbar isLoggedIn={true} />
       </div>
 
       {/* Main Content */}
-      <section className="relative mx-auto w-full max-w-[1440px] flex-1 px-6 pb-16 pt-8 sm:px-10 lg:px-[6.5%]">
+      <section className="relative mx-auto w-full max-w-[1440px] flex-1 px-4 pb-12 pt-5 sm:px-8 sm:pb-14 sm:pt-7 md:px-10 lg:px-[6.5%] lg:pb-16 lg:pt-8">
         {/* Page Heading */}
         <div className="mb-5">
-          <h1 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="text-2xl font-bold tracking-tight text-white sm:text-3xl lg:text-4xl">
             My Activity
           </h1>
 
-          <p className="mt-3 text-sm text-white/90 sm:text-base">
+          <p className="mt-2 text-xs text-white/90 sm:mt-3 sm:text-sm lg:text-base">
             Manage your opportunities and connect with the right talent.
           </p>
         </div>
 
-        {/* Filter Tabs */}
-        <div className="mb-10 flex flex-wrap items-center gap-2.5">
+        {/* Filter Tabs (Horizontal scroll di mobile agar rapi, wrap di tablet/desktop) */}
+        <div className="-mx-4 mb-7 flex items-center gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:mb-9 sm:flex-wrap sm:gap-2.5 sm:overflow-visible sm:px-0 sm:pb-0 lg:mb-10">
           {filters.map((filter) => {
             const isActive = activeFilter === filter;
 
@@ -220,7 +223,7 @@ function Activity() {
               <button
                 key={filter}
                 onClick={() => setActiveFilter(filter)}
-                className={`rounded-full border px-5 py-2 text-xs transition-all duration-300 sm:px-6 ${
+                className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs transition-all duration-300 sm:px-5 sm:py-2 lg:px-6 ${
                   isActive
                     ? "border-[#326AFF] bg-[#2865F5] font-semibold text-white shadow-[0_0_15px_rgba(40,101,245,0.3)]"
                     : "border-[#303568] bg-[#101438]/90 text-white/75 hover:border-[#626DFF] hover:text-white"
@@ -233,14 +236,16 @@ function Activity() {
         </div>
 
         {/* Activity List */}
-        <div className="flex flex-col gap-7">
+        <div className="flex flex-col gap-4 sm:gap-5 lg:gap-7">
           {loading ? (
-            <div className="flex min-h-[200px] items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-sm text-white/70">
+            <div className="flex min-h-[180px] items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-center text-xs text-white/70 sm:min-h-[200px] sm:text-sm">
               Memuat riwayat aktivitas...
             </div>
           ) : errorMsg ? (
-            <div className="flex min-h-[200px] flex-col items-center justify-center rounded-2xl border border-[#E34D59]/40 bg-[#E34D59]/10 px-6 text-center">
-              <p className="text-sm font-semibold text-[#FF8A93]">{errorMsg}</p>
+            <div className="flex min-h-[180px] flex-col items-center justify-center rounded-2xl border border-[#E34D59]/40 bg-[#E34D59]/10 px-4 text-center sm:min-h-[200px] sm:px-6">
+              <p className="text-xs font-semibold text-[#FF8A93] sm:text-sm">
+                {errorMsg}
+              </p>
             </div>
           ) : filteredActivities.length > 0 ? (
             filteredActivities.map((activity) => (
@@ -254,14 +259,14 @@ function Activity() {
               />
             ))
           ) : (
-            <div className="flex min-h-[250px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-center">
-              <span className="mb-4 text-4xl">📂</span>
+            <div className="flex min-h-[220px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-4 text-center sm:min-h-[250px]">
+              <span className="mb-3 text-3xl sm:mb-4 sm:text-4xl">📂</span>
 
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-base font-semibold text-white sm:text-lg">
                 No Activity Found
               </h2>
 
-              <p className="mt-2 text-sm text-white/60">
+              <p className="mt-1.5 text-xs text-white/60 sm:mt-2 sm:text-sm">
                 There are no activities in this category yet.
               </p>
             </div>

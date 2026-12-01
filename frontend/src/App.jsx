@@ -1,4 +1,7 @@
-import { Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+import AOS from "aos";
+import "aos/dist/aos.css";
 
 // Shared Components
 import Navbar from "./components/Navbar";
@@ -65,11 +68,27 @@ function HomeBeforeLogin() {
 
       <div className="relative z-10">
         <Navbar />
-        <Hero />
-        <Opportunities />
-        <HowItWorks />
-        <HaveOpportunity />
-        <ExploreCategory />
+
+        <div data-aos="fade-up">
+          <Hero />
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="80">
+          <Opportunities />
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="80">
+          <HowItWorks />
+        </div>
+
+        <div data-aos="zoom-in-up" data-aos-delay="80">
+          <HaveOpportunity />
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="80">
+          <ExploreCategory />
+        </div>
+
         <Footer />
       </div>
     </main>
@@ -95,11 +114,27 @@ function HomeAfterLogin() {
 
       <div className="relative z-10">
         <Navbar isLoggedIn={true} />
-        <WelcomeSection />
-        <ActivitySummary />
-        <OpportunitiesForYou />
-        <CompleteYourProfile />
-        <ExploreCategory />
+
+        <div data-aos="fade-up">
+          <WelcomeSection />
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="100">
+          <ActivitySummary />
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="80">
+          <OpportunitiesForYou />
+        </div>
+
+        <div data-aos="zoom-in-up" data-aos-delay="80">
+          <CompleteYourProfile />
+        </div>
+
+        <div data-aos="fade-up" data-aos-delay="80">
+          <ExploreCategory />
+        </div>
+
         <Footer />
       </div>
     </main>
@@ -122,6 +157,28 @@ function PlaceholderPage({ title }) {
 
 // MAIN ROUTES
 function App() {
+  const location = useLocation();
+
+  // Inisialisasi AOS sekali saat aplikasi dimuat
+  useEffect(() => {
+    AOS.init({
+      duration: 750,
+      easing: "ease-out-cubic",
+      once: true,
+      offset: 60,
+    });
+  }, []);
+
+  // Scroll ke atas & refresh posisi AOS setiap kali pindah rute
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    const timer = setTimeout(() => {
+      AOS.refresh();
+    }, 100);
+
+    return () => clearTimeout(timer);
+  }, [location.pathname]);
+
   return (
     <Routes>
       {/* Home Before Login */}

@@ -27,7 +27,7 @@ const filters = [
 ];
 
 function NotificationIcon({ type }) {
-  const iconClass = "h-6 w-6";
+  const iconClass = "h-5 w-5 sm:h-6 sm:w-6";
 
   if (type === "approved") {
     return <Monitor className={iconClass} />;
@@ -62,15 +62,15 @@ function NotificationItem({ notification, onRead, onAction }) {
 
   return (
     <article
-      className={`relative flex cursor-pointer flex-col gap-4 rounded-2xl px-5 py-5 shadow-[0_5px_18px_rgba(30,40,100,0.08)] transition duration-200 sm:flex-row sm:items-center sm:justify-between sm:px-6 ${
+      className={`relative flex cursor-pointer flex-col gap-3.5 rounded-2xl p-4 shadow-[0_5px_18px_rgba(30,40,100,0.08)] transition duration-200 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-5 ${
         notification.unread ? "bg-[#E9ECFA]" : "bg-[#EAECF7]/75"
       }`}
       onClick={() => onRead(notification.id)}
     >
-      <div className="flex min-w-0 flex-1 items-start gap-4">
+      <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-4">
         {isApplicant || isMessage ? (
           <div
-            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-2 border-white text-sm font-bold text-white shadow-sm ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-white text-xs font-bold text-white shadow-sm sm:h-12 sm:w-12 sm:text-sm ${
               isApplicant
                 ? "bg-gradient-to-br from-[#315FF0] to-[#8C5CF6]"
                 : "bg-gradient-to-br from-[#0C777F] to-[#315FF0]"
@@ -81,7 +81,7 @@ function NotificationItem({ notification, onRead, onAction }) {
           </div>
         ) : (
           <div
-            className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full ${
+            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full sm:h-12 sm:w-12 ${
               notification.type === "closed"
                 ? "bg-[#FFF0F2] text-[#F05270]"
                 : notification.type === "security"
@@ -96,7 +96,7 @@ function NotificationItem({ notification, onRead, onAction }) {
         )}
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm">
+          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs sm:gap-x-2 sm:text-sm">
             {notification.name && (
               <span className="font-semibold text-[#171827]">
                 {notification.name}
@@ -108,26 +108,26 @@ function NotificationItem({ notification, onRead, onAction }) {
             </span>
 
             {notification.job && (
-              <span className="font-semibold text-[#0010FF]">
+              <span className="break-words font-semibold text-[#0010FF]">
                 {notification.job}
               </span>
             )}
 
             {notification.company && (
-              <span className="text-xs text-[#9AA6C0]">
+              <span className="text-[11px] text-[#9AA6C0] sm:text-xs">
                 - {notification.company}
               </span>
             )}
           </div>
 
-          <p className="mt-1 text-sm leading-relaxed text-[#66738F]">
+          <p className="mt-1 text-xs leading-relaxed text-[#66738F] sm:text-sm">
             {notification.message}
           </p>
 
-          <div className="mt-2 flex flex-wrap items-center gap-2 text-xs">
+          <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] sm:gap-2 sm:text-xs">
             {notification.status && (
               <span
-                className={`rounded-full px-3 py-1 font-medium ${
+                className={`rounded-full px-2.5 py-0.5 font-medium sm:px-3 sm:py-1 ${
                   notification.status === "Active" ||
                   notification.status === "Accepted"
                     ? "bg-[#D2F7E8] text-[#07996D]"
@@ -145,7 +145,7 @@ function NotificationItem({ notification, onRead, onAction }) {
             )}
 
             {notification.extra && (
-              <span className="rounded-full bg-[#DCE3FF] px-3 py-1 font-medium text-[#2448E8]">
+              <span className="rounded-full bg-[#DCE3FF] px-2.5 py-0.5 font-medium text-[#2448E8] sm:px-3 sm:py-1">
                 {notification.extra}
               </span>
             )}
@@ -159,7 +159,7 @@ function NotificationItem({ notification, onRead, onAction }) {
         </div>
       </div>
 
-      <div className="flex shrink-0 items-center justify-end sm:pl-4">
+      <div className="flex shrink-0 items-center justify-end border-t border-[#D6DDF2]/70 pt-2.5 sm:border-t-0 sm:pl-4 sm:pt-0">
         <button
           type="button"
           onClick={(event) => {
@@ -167,7 +167,7 @@ function NotificationItem({ notification, onRead, onAction }) {
             onRead(notification.id);
             onAction(notification);
           }}
-          className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-medium transition hover:-translate-y-0.5 ${
+          className={`w-full cursor-pointer rounded-full px-4 py-2 text-xs font-medium transition hover:-translate-y-0.5 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm ${
             notification.action === "View Summary" ||
             notification.action === "Check Details"
               ? "text-[#0010FF] hover:bg-white/70"
@@ -310,12 +310,12 @@ function Notifications() {
   }
 
   return (
-    <main className="min-h-screen bg-[#010133]">
+    <main className="min-h-screen overflow-x-hidden bg-[#010133]">
       {/* NAVBAR AREA */}
-      <div className="relative h-[120px] overflow-hidden bg-[#010133]">
+      <div className="relative h-[88px] overflow-visible bg-[#010133] sm:h-[105px] lg:h-[120px]">
         {/* Background Glow */}
         <div
-          className="pointer-events-none absolute inset-0 bg-no-repeat"
+          className="pointer-events-none absolute inset-0 overflow-hidden bg-no-repeat"
           style={{
             backgroundImage: "url('/images/workly-glow.png')",
             backgroundPosition: "left -180px top -180px",
@@ -327,14 +327,14 @@ function Notifications() {
       </div>
 
       {/* NOTIFICATION CONTENT */}
-      <section className="mx-auto min-h-[calc(100vh-120px)] w-full max-w-[1600px] rounded-t-[30px] bg-[#F5F6FF] px-6 pb-14 pt-10 sm:px-10 lg:px-[6.4%] lg:pt-12">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <section className="mx-auto min-h-[calc(100vh-88px)] w-full max-w-[1600px] rounded-t-[24px] bg-[#F5F6FF] px-4 pb-12 pt-7 sm:min-h-[calc(100vh-105px)] sm:rounded-t-[30px] sm:px-8 sm:pb-14 sm:pt-10 md:px-10 lg:min-h-[calc(100vh-120px)] lg:px-[6.4%] lg:pt-12">
+        <div className="flex flex-col justify-between gap-3.5 sm:flex-row sm:items-end sm:gap-4">
           <div>
-            <h1 className="text-3xl font-bold tracking-tight text-[#10111A] md:text-[32px]">
+            <h1 className="text-2xl font-bold tracking-tight text-[#10111A] sm:text-3xl md:text-[32px]">
               Notifications
             </h1>
 
-            <p className="mt-2 text-sm text-[#71809D] md:text-base">
+            <p className="mt-1.5 text-xs text-[#71809D] sm:mt-2 sm:text-sm md:text-base">
               Stay updated on your job applications, candidate submissions, and new job posts.
             </p>
           </div>
@@ -343,7 +343,7 @@ function Notifications() {
             <button
               type="button"
               onClick={handleMarkAllRead}
-              className="inline-flex cursor-pointer items-center gap-2 self-start rounded-full border border-[#D4DCF0] bg-white px-4 py-2 text-xs font-semibold text-[#0010FF] shadow-sm transition hover:bg-[#E9EDFF] sm:self-auto"
+              className="inline-flex cursor-pointer items-center gap-2 self-start rounded-full border border-[#D4DCF0] bg-white px-3.5 py-2 text-xs font-semibold text-[#0010FF] shadow-sm transition hover:bg-[#E9EDFF] sm:self-auto sm:px-4"
             >
               <CheckCheck size={15} />
               Mark all as read
@@ -352,13 +352,13 @@ function Notifications() {
         </div>
 
         {/* FILTER TABS */}
-        <div className="mt-6 flex flex-wrap gap-3">
+        <div className="-mx-4 mt-5 flex gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:mt-6 sm:flex-wrap sm:gap-3 sm:overflow-visible sm:px-0 sm:pb-0 [&::-webkit-scrollbar]:hidden">
           {filters.map((filter) => (
             <button
               key={filter.value}
               type="button"
               onClick={() => changeFilter(filter.value)}
-              className={`inline-flex cursor-pointer items-center gap-2 rounded-full px-5 py-2 text-sm font-medium transition ${
+              className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition sm:gap-2 sm:px-5 sm:py-2 sm:text-sm ${
                 activeFilter === filter.value
                   ? "bg-[#0010FF] text-white"
                   : "border border-[#E0E5F1] bg-white text-[#52617D] hover:bg-[#E9EDFF]"
@@ -368,7 +368,7 @@ function Notifications() {
 
               {filter.value === "All" && (
                 <span
-                  className={`rounded-full px-2 py-0.5 text-xs ${
+                  className={`rounded-full px-2 py-0.5 text-[11px] sm:text-xs ${
                     activeFilter === "All"
                       ? "bg-white/20 text-white"
                       : "bg-[#E9EDFF] text-[#0010FF]"
@@ -380,7 +380,7 @@ function Notifications() {
 
               {filter.value === "Unread" && (
                 <span
-                  className={`text-xs ${
+                  className={`text-[11px] sm:text-xs ${
                     activeFilter === "Unread"
                       ? "text-white/80"
                       : "text-[#0010FF]"
@@ -391,7 +391,7 @@ function Notifications() {
               )}
 
               {filter.value !== "All" && filter.value !== "Unread" && (
-                <span className="text-xs opacity-70">
+                <span className="text-[11px] opacity-70 sm:text-xs">
                   ({counts[filter.value] ?? 0})
                 </span>
               )}
@@ -400,9 +400,9 @@ function Notifications() {
         </div>
 
         {/* NOTIFICATION LIST */}
-        <div className="mt-7 space-y-3.5">
+        <div className="mt-5 space-y-3 sm:mt-7 sm:space-y-3.5">
           {loading ? (
-            <div className="rounded-2xl bg-white px-6 py-16 text-center text-sm text-[#71809D] shadow-sm">
+            <div className="rounded-2xl bg-white px-4 py-12 text-center text-xs text-[#71809D] shadow-sm sm:px-6 sm:py-16 sm:text-sm">
               Memuat notifikasi dari database...
             </div>
           ) : visibleNotifications.length > 0 ? (
@@ -415,14 +415,14 @@ function Notifications() {
               />
             ))
           ) : (
-            <div className="rounded-2xl bg-white px-6 py-16 text-center shadow-sm">
-              <Bell className="mx-auto h-10 w-10 text-[#AAB4CC]" />
+            <div className="rounded-2xl bg-white px-4 py-12 text-center shadow-sm sm:px-6 sm:py-16">
+              <Bell className="mx-auto h-9 w-9 text-[#AAB4CC] sm:h-10 sm:w-10" />
 
-              <h2 className="mt-4 text-lg font-semibold text-[#252A3A]">
+              <h2 className="mt-4 text-base font-semibold text-[#252A3A] sm:text-lg">
                 No notifications found
               </h2>
 
-              <p className="mt-2 text-sm text-[#8390AA]">
+              <p className="mt-1.5 text-xs text-[#8390AA] sm:mt-2 sm:text-sm">
                 There are no notifications in this category right now.
               </p>
             </div>
@@ -430,8 +430,8 @@ function Notifications() {
         </div>
 
         {/* LOAD EARLIER NOTIFICATIONS */}
-        <div className="mt-12 flex flex-col items-center">
-          <p className="text-sm text-[#71809D]">
+        <div className="mt-9 flex flex-col items-center sm:mt-12">
+          <p className="text-xs text-[#71809D] sm:text-sm">
             Showing{" "}
             <span className="font-semibold text-[#39445D]">
               {visibleNotifications.length}
@@ -447,7 +447,7 @@ function Notifications() {
             <button
               type="button"
               onClick={() => setVisibleCount((current) => current + 6)}
-              className="mt-3 cursor-pointer rounded-full border border-[#E0E5F1] bg-white px-6 py-2.5 text-sm font-medium text-[#52617D] shadow-sm transition hover:bg-[#E9EDFF]"
+              className="mt-3 w-full max-w-[260px] cursor-pointer rounded-full border border-[#E0E5F1] bg-white px-6 py-2.5 text-xs font-medium text-[#52617D] shadow-sm transition hover:bg-[#E9EDFF] sm:w-auto sm:max-w-none sm:text-sm"
             >
               Load Earlier Notifications
             </button>

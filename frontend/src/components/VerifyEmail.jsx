@@ -52,58 +52,51 @@ function VerifyEmail() {
   };
 
   return (
-    <main className="grid min-h-screen grid-cols-1 bg-[#010133] text-white md:grid-cols-[42%_58%]">
-
-      {/* LEFT: BRANDING PANEL */}
-      <section className="relative flex min-h-[300px] items-center justify-center overflow-hidden px-8 py-12 md:min-h-screen">
-
+    <main className="flex min-h-screen flex-col overflow-x-hidden bg-[#010133] text-white md:grid md:grid-cols-[42%_58%]">
+      {/* LEFT ON DESKTOP / TOP ON MOBILE: BRANDING PANEL */}
+      <section className="relative flex items-center justify-center overflow-hidden px-5 py-9 sm:px-8 sm:py-12 md:min-h-screen">
         {/* BACKGROUND GLOW */}
         <img
           src="/images/workly-glow.png"
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute left-[-180px] top-[-120px] w-[600px] max-w-none opacity-50"
+          className="pointer-events-none absolute -left-24 top-1/2 w-[360px] max-w-none -translate-y-1/2 select-none opacity-45 sm:w-[460px] md:left-[-180px] md:top-[-120px] md:w-[600px] md:translate-y-0 md:opacity-50"
         />
 
         {/* BRAND CONTENT */}
         <div className="relative z-10 mx-auto flex max-w-[440px] flex-col items-center text-center">
-
           <img
             src="/images/logos/logo-white.png"
             alt="Workly"
-            className="mb-7 w-[190px] object-contain"
+            className="mb-4 w-[135px] object-contain sm:mb-6 sm:w-[165px] md:mb-7 md:w-[190px]"
           />
 
-          <h2 className="text-[22px] font-bold">
+          <h2 className="text-lg font-bold sm:text-xl md:text-[22px]">
             Find Work. Find Talent.
           </h2>
 
-          <p className="mt-3 text-[16px] leading-[2.5] text-white">
+          <p className="mt-2 max-w-[300px] text-xs leading-relaxed text-white/90 sm:mt-3 sm:max-w-none sm:text-sm md:text-[16px] md:leading-[2.1] lg:leading-[2.5]">
             Discover people, projects, and roles that can
-            <br className="hidden sm:block" />
-            take your next step further.
+            <br className="hidden sm:block" /> take your next step further.
           </p>
         </div>
       </section>
 
-      {/* RIGHT: OTP FORM PANEL */}
-      <section className="relative flex min-h-[600px] items-center justify-center rounded-tl-[50px] rounded-tr-[50px] bg-[#F5F6FF] px-6 py-16 text-[#0010FF] md:min-h-screen md:rounded-bl-[50px] md:rounded-tr-none md:px-12">
-
+      {/* RIGHT ON DESKTOP / BOTTOM ON MOBILE: OTP FORM PANEL */}
+      <section className="relative flex flex-1 items-center justify-center rounded-t-[32px] bg-[#F5F6FF] px-4 py-10 text-[#0010FF] sm:rounded-t-[44px] sm:px-8 sm:py-14 md:min-h-screen md:rounded-bl-[50px] md:rounded-tr-none md:px-10 lg:px-12 lg:py-16">
         <div className="w-full max-w-[448px]">
-
           {/* EMAIL ICON */}
-          <div className="mb-7 flex justify-center">
-            <div className="flex h-[76px] w-[76px] items-center justify-center rounded-full bg-[#E3E5FF] text-[#0010FF]">
+          <div className="mb-5 flex justify-center sm:mb-7">
+            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-[#E3E5FF] text-[#0010FF] sm:h-[76px] sm:w-[76px]">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="38"
-                height="38"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.7"
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                className="h-8 w-8 sm:h-[38px] sm:w-[38px]"
               >
                 <rect x="3" y="5" width="18" height="14" rx="2" />
                 <path d="m3 7 9 6 9-6" />
@@ -112,12 +105,12 @@ function VerifyEmail() {
           </div>
 
           {/* HEADING */}
-          <div className="mb-10 text-center">
-            <h1 className="text-[32px] leading-tight font-bold sm:text-[38px]">
+          <div className="mb-7 text-center sm:mb-10">
+            <h1 className="text-2xl font-bold leading-tight sm:text-[32px] lg:text-[38px]">
               Verify Your Email
             </h1>
 
-            <p className="mt-4 text-[15px] leading-relaxed text-[#454568] sm:text-[17px]">
+            <p className="mt-2.5 text-xs leading-relaxed text-[#454568] sm:mt-4 sm:text-[15px] lg:text-[17px]">
               We've sent a verification code to your email address.
               Please enter the 6-digit code below to verify your account.
             </p>
@@ -125,13 +118,12 @@ function VerifyEmail() {
 
           {/* OTP FORM */}
           <form onSubmit={handleSubmit}>
-
-            <label className="mb-5 block text-center text-[16px] font-semibold">
+            <label className="mb-4 block text-center text-sm font-semibold sm:mb-5 sm:text-[16px]">
               Enter Verification Code
             </label>
 
             {/* OTP INPUTS */}
-            <div className="flex justify-center gap-2 sm:gap-3">
+            <div className="flex justify-center gap-1.5 sm:gap-3">
               {otp.map((digit, index) => (
                 <input
                   key={index}
@@ -151,7 +143,7 @@ function VerifyEmail() {
                   }
                   onPaste={index === 0 ? handlePaste : undefined}
                   aria-label={`OTP digit ${index + 1}`}
-                  className="h-[52px] w-[42px] rounded-[12px] border-[1.5px] border-[#0010FF] bg-transparent text-center text-[22px] font-bold text-[#010133] outline-none transition focus:bg-white focus:ring-2 focus:ring-[#0010FF]/20 sm:h-[60px] sm:w-[55px] sm:rounded-[15px]"
+                  className="h-12 w-10 rounded-xl border-[1.5px] border-[#0010FF] bg-transparent text-center text-lg font-bold text-[#010133] outline-none transition focus:bg-white focus:ring-2 focus:ring-[#0010FF]/20 sm:h-[56px] sm:w-[50px] sm:rounded-[14px] sm:text-xl lg:h-[60px] lg:w-[55px] lg:rounded-[15px] lg:text-[22px]"
                 />
               ))}
             </div>
@@ -159,29 +151,29 @@ function VerifyEmail() {
             {/* VERIFY BUTTON */}
             <button
               type="submit"
-              className="mt-9 h-[58px] w-full rounded-[20px] bg-[#0010FF] text-[16px] font-semibold text-white transition duration-300 hover:bg-[#4E59FF]"
+              className="mt-7 h-12 w-full rounded-[16px] bg-[#0010FF] text-sm font-semibold text-white transition duration-300 hover:bg-[#4E59FF] sm:mt-8 sm:h-[54px] sm:rounded-[18px] sm:text-[15px] lg:mt-9 lg:h-[58px] lg:rounded-[20px] lg:text-[16px]"
             >
               Verify Account
             </button>
           </form>
 
           {/* RESEND CODE */}
-          <div className="mt-9 text-center">
-            <p className="text-[15px] text-[#454568]">
+          <div className="mt-7 text-center sm:mt-8 lg:mt-9">
+            <p className="text-xs text-[#454568] sm:text-[15px]">
               Didn't receive the code?
             </p>
 
             <button
               type="button"
               disabled
-              className="mt-2 cursor-not-allowed text-[15px] font-semibold text-[#0010FF] underline underline-offset-4 opacity-70"
+              className="mt-1.5 cursor-not-allowed text-xs font-semibold text-[#0010FF] underline underline-offset-4 opacity-70 sm:mt-2 sm:text-[15px]"
             >
               Resend Code
             </button>
           </div>
 
           {/* BACK TO REGISTER */}
-          <p className="mt-8 text-center text-[14px] text-[#454568]">
+          <p className="mt-6 text-center text-xs text-[#454568] sm:mt-7 sm:text-[14px] lg:mt-8">
             Want to use a different email?{" "}
             <Link
               to="/register"

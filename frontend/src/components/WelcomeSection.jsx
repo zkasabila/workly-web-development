@@ -12,31 +12,40 @@ function WelcomeSection() {
   };
 
   return (
-    <section className="relative px-6 pt-[125px] pb-12 text-center text-white">
+    <section className="relative overflow-x-hidden px-4 pb-10 pt-[100px] text-center text-white sm:px-8 sm:pb-12 sm:pt-[115px] lg:px-[7%] lg:pt-[125px]">
       <div className="relative z-10 mx-auto max-w-[800px]">
         {/* GREETING */}
-        <h1 className="text-[36px] leading-tight font-bold tracking-tight sm:text-[42px] md:text-[48px]">
+        <h1
+          data-aos="fade-up"
+          className="text-[28px] font-bold leading-tight tracking-tight sm:text-[40px] md:text-[48px]"
+        >
           Good to see you,
           <br />
-          <span className="text-workly-highlight">
+          <span className="break-words text-workly-highlight">
             {userName}!
           </span>
         </h1>
 
         {/* DESCRIPTION */}
-        <p className="mt-4 text-sm text-white/90 sm:text-base md:text-[17px]">
+        <p
+          data-aos="fade-up"
+          data-aos-delay="120"
+          className="mx-auto mt-3 max-w-[320px] text-xs leading-relaxed text-white/90 sm:mt-4 sm:max-w-none sm:text-base md:text-[17px]"
+        >
           Here are some opportunities that might be right for you.
         </p>
 
         {/* SEARCH BAR */}
         <form
           onSubmit={handleSearch}
-          className="mx-auto mt-5 flex h-[42px] w-full max-w-[420px] items-center rounded-full border border-white/80 bg-transparent px-4 transition focus-within:border-workly-highlight focus-within:ring-2 focus-within:ring-workly-highlight/20"
+          data-aos="fade-up"
+          data-aos-delay="240"
+          className="mx-auto mt-5 flex h-[44px] w-full max-w-[360px] items-center rounded-full border border-white/80 bg-transparent px-4 transition focus-within:border-workly-highlight focus-within:ring-2 focus-within:ring-workly-highlight/20 sm:mt-6 sm:h-[46px] sm:max-w-[440px] lg:mt-5 lg:h-[42px] lg:max-w-[420px]"
         >
           <input
             type="text"
             placeholder="Search jobs, skills, or keywords..."
-            className="min-w-0 flex-1 bg-transparent text-xs text-white outline-none placeholder:text-white/70"
+            className="min-w-0 flex-1 bg-transparent text-xs text-white outline-none placeholder:text-white/70 sm:text-sm lg:text-xs"
           />
 
           <button
@@ -46,14 +55,13 @@ function WelcomeSection() {
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
-              width="19"
-              height="19"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth="2.2"
               strokeLinecap="round"
               strokeLinejoin="round"
+              className="h-[18px] w-[18px] sm:h-[19px] sm:w-[19px]"
             >
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-4-4" />
