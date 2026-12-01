@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://workly-id.site.je";
 
 function Register() {
   const [showPassword, setShowPassword] = useState(false);

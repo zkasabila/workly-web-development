@@ -1,4 +1,4 @@
-<?php
+& "C:\xampp\php\php.exe" -S localhost:8000<?php
 
 require_once __DIR__ . '/config/database.php';
 

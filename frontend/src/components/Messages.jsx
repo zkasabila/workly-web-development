@@ -21,7 +21,7 @@ import {
 import Navbar from "./Navbar";
 import PageFooter from "./PageFooter";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://workly-id.site.je";
 
 // Memisahkan tag [FILE:stored|original|size] dari teks pesan biasa
 function parseMessageContent(rawText) {
@@ -182,7 +182,7 @@ function Messages() {
     } catch {
       if (!silent) {
         setErrorMsg(
-          "Tidak dapat terhubung ke server PHP (http://localhost:8000)."
+          "Tidak dapat terhubung ke server PHP (https://workly-id.site.je)."
         );
       }
     } finally {

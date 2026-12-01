@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://workly-id.site.je";
 
 function ActivitySummary() {
   const currentUser = JSON.parse(localStorage.getItem("workly_user") || "null");

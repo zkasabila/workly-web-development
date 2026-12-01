@@ -11,7 +11,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://workly-id.site.je";
 
 // Konfigurasi EmailJS Workly
 const EMAILJS_SERVICE_ID = "service_flbua9m";

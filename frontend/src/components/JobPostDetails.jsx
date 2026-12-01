@@ -13,7 +13,7 @@ import {
 import Navbar from "./Navbar";
 import PageFooter from "./PageFooter";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://workly-id.site.je";
 
 function StatusBadge({ status }) {
   const styles = {

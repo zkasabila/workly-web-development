@@ -4,7 +4,7 @@ import { ChevronLeft, ChevronRight, Users } from "lucide-react";
 import Navbar from "./Navbar";
 import PageFooter from "./PageFooter";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://workly-id.site.je";
 
 function MyJobPosts() {
   const [jobs, setJobs] = useState([]);
