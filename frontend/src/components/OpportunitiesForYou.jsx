@@ -7,7 +7,7 @@ import uiuxImage from "../assets/images/jobs/ui-ux-designer.jpg";
 import frontendImage from "../assets/images/jobs/frontend-developer.jpg";
 import socialMediaImage from "../assets/images/jobs/social-media-analyst.jpg";
 
-const API_URL = "https://workly-id.site.je";
+const API_URL = "https://workly.web.id/api";
 const FALLBACK_IMAGES = [uiuxImage, frontendImage, socialMediaImage];
 
 function resolveCardImage(imagePath, index) {

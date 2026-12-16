@@ -13,7 +13,7 @@ import {
 import Navbar from "./Navbar";
 import PageFooter from "./PageFooter";
 
-const API_URL = "https://workly-id.site.je";
+const API_URL = "https://workly.web.id/api";
 
 function StatusBadge({ status }) {
   const styles = {

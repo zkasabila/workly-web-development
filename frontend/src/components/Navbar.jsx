@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Bell, MessageSquare, Menu, X } from "lucide-react";
 
-const API_URL = "https://workly-id.site.je";
+const API_URL = "https://workly.web.id/api";
 
 const LOGO_CANDIDATES = [
   "/images/logos/logo-white.png",
