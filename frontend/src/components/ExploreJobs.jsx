@@ -20,7 +20,7 @@ import uiuxImage from "../assets/images/jobs/ui-ux-designer.jpg";
 import frontendImage from "../assets/images/jobs/frontend-developer.jpg";
 import socialImage from "../assets/images/jobs/social-media-analyst.jpg";
 
-const API_URL = "http://localhost:8000";
+const API_URL = "https://workly.web.id/api";
 const FALLBACK_IMAGES = [uiuxImage, frontendImage, socialImage];
 const ITEMS_PER_PAGE = 6;
 
